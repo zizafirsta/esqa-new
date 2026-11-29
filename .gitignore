@@ -3,10 +3,3 @@
 /public/build
 /public/hot
 .env
-
-/storage/*.key
-.idea/
-.vscode/
-.DS_Store
-Thumbs.db
-/docs/lighthouse/*.json
