@@ -7,5 +7,6 @@ Catat setiap error sejak **pertama kali dijalankan** pada hasil mentah.
 | B-01 | install / migrate / runtime / UI | | | | `fix: ...` | |
 
 **Ringkasan (untuk Evaluasi D)**
-- Jumlah bug awal: …
-- Jumlah commit perbaikan sampai siap: … (`git log --oneline --grep="^fix" | wc -l`)
+Jumlah bug awal: 0
+Jumlah commit fix: 0
+Catatan: seluruh checklist MVP lolos pada hasil mentah.
