@@ -1,12 +1,11 @@
-# Bug Log (salin ke docs/bug-log.md di tiap repo)
+﻿# Bug Log
 
-Catat setiap error sejak **pertama kali dijalankan** pada hasil mentah.
+| ID | Tahap | Gejala | Penyebab | Perbaikan | Commit | FR/UX |
+|----|-------|--------|----------|-----------|--------|-------|
+| - | - | Tidak ada bug ditemukan pada run pertama | - | - | - | - |
 
-| ID | Tahap | Gejala / pesan error | Penyebab | Perbaikan | Commit | Terkait ID (FR/UX) |
-|----|-------|----------------------|----------|-----------|--------|--------------------|
-| B-01 | install / migrate / runtime / UI | | | | `fix: ...` | |
-
-**Ringkasan (untuk Evaluasi D)**
-Jumlah bug awal: 0
-Jumlah commit fix: 0
-Catatan: seluruh checklist MVP lolos pada hasil mentah.
+**Ringkasan**
+- Jumlah bug awal: 0
+- Jumlah commit fix: 0
+- composer install, migrate:fresh --seed, npm install, npm run build: sukses tanpa error
+- Seed: 12 produk, 46 shade, 8 ulasan
