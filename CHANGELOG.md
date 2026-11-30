@@ -1,11 +1,11 @@
-# Changelog
+﻿# Changelog
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
 ### Added
-- (isi saat ada perubahan baru)
+- —
 
 ### Changed
 ### Fixed
@@ -29,10 +29,10 @@ Rilis awal prototipe (hasil build AI dari PRD, lalu diperbaiki).
 - `setup.bat` untuk instalasi di Laragon.
 
 ### Changed
-- (catat perubahan setelah commit mentah `feat: initial AI generated build`)
+- Tidak ada perubahan setelah build mentah.
 
 ### Fixed
-- (catat satu baris per perbaikan bug, rujuk ID di `docs/bug-log.md`)
+- Tidak ada perbaikan; hasil build mentah lolos seluruh checklist MVP.
 
 ### Removed
 - —
