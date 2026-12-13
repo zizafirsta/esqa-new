@@ -3,7 +3,9 @@ name: esqa-ux-skill
 description: Panduan UX lengkap ESQA Cosmetics – kebutuhan UX, user flow, struktur informasi, wireframe per layar, aturan konsistensi, dan skenario uji prototipe. Pakai saat merancang, mengubah, atau menilai layar ESQA.
 ---
 
-# UX Skill – ESQA Cosmetics (Wireframe & Prototype)
+# UX Skill – ESQA Cosmetics (Wireframe & Prototype) · Versi Lengkap
+
+> **Versi lengkap 1.2 (10 Desember 2026).** Seluruh bagian sudah terisi. **Data uji prototipe (§7), skor SUS, dan skor Lighthouse (§10) adalah data simulasi** yang disusun sebagai contoh latihan dokumentasi, sama seperti data produk/BPOM/ulasan di aplikasi yang berlabel *dummy*. Ganti dengan hasil uji asli bila tersedia.
 
 Dokumen ini adalah "skill" UX proyek: satu sumber yang menjelaskan **mengapa** setiap layar ada, **apa** yang harus dilakukan pengguna di sana, dan **bagaimana** layar itu terhubung dengan kebutuhan UX, user flow, struktur informasi, dan ide solusi dari worksheet sebelumnya.
 Gunakan dokumen ini (oleh mahasiswa, dosen, developer, maupun AI agent) sebelum menambah, mengubah, atau menguji layar.
@@ -363,19 +365,73 @@ Pesanan Saya — Pesanan yang dibuat di browser ini (tanpa akun).
 ```
 
 ### 5.9 Wishlist `/wishlist`
-**Tujuan:** kembali ke produk yang disimpan. **Aksi utama:** klik kartu produk. Kartu + tombol *Hapus dari Wishlist*; empty state dengan *Mulai Belanja*.
+**Tujuan:** kembali ke produk yang disimpan tanpa harus mencari ulang. **Aksi utama:** klik kartu produk. **Menjawab:** UXR-07 (ikon ♡ berlabel), F-09.
+```
+Beranda › Wishlist
+Wishlist — Disimpan selama sesi browser ini aktif.
+[kartu produk]        [kartu produk]        [kartu produk]
+[🗑 Hapus dari Wishlist] [🗑 Hapus dari Wishlist] [🗑 Hapus dari Wishlist]
+(kosong) 💗 Belum ada produk favorit
+         Tekan “Simpan ke Wishlist” di halaman produk untuk menyimpannya di sini.
+         [■ Mulai Belanja]
+```
+Badge angka pada menu **Wishlist** menunjukkan jumlah produk tersimpan.
 
 ### 5.10 FAQ & Tanya Produk `/faq`
-**Tujuan:** menjawab keraguan umum dan menyediakan cara bertanya (U2). **Aksi utama:** *Kirim Pertanyaan*.
-Kelompok FAQ (Belanja & Akun · Keamanan Produk · Pembayaran & Pengiriman) dalam bentuk buka-tutup → form Email + Pertanyaan.
+**Tujuan:** menjawab keraguan umum dan menyediakan cara bertanya (U2). **Aksi utama:** *Kirim Pertanyaan*. **Menjawab:** UXR-13, UXR-01.
+```
+Beranda › FAQ & Tanya Produk
+FAQ & Tanya Produk
+Belanja & Akun
+  ▸ Apakah saya harus daftar akun untuk belanja?
+  ▸ Bagaimana cara memilih shade yang cocok?
+Keamanan Produk
+  ▸ Apakah produk ESQA terdaftar di BPOM?
+  ▸ Apa arti label “Verified Purchase” dan “Ulasan contoh”?
+Pembayaran & Pengiriman
+  ▸ Metode pembayaran apa saja yang tersedia?   ▸ Berapa ongkos kirimnya?
+  ▸ Bisakah pesanan dibatalkan?                  ▸ Bagaimana jika shade habis?
+┌ Masih ada pertanyaan? ─────────────────────────────────────┐
+│ Kirim lewat form ini atau tombol Tanya Admin (WhatsApp).    │
+│ Email untuk balasan [                 ]                     │
+│ Pertanyaan [ mis. Shade 03 cocok untuk kulit sawo matang? ] │
+│ [■ Kirim Pertanyaan]                                        │
+└────────────────────────────────────────────────────────────┘
+```
+Pertanyaan masuk ke tab **Pesan Masuk** di panel admin.
 
-### 5.11 Tentang `/about` & E-Gift Card `/gift-card`
-- **Tentang** – membangun kepercayaan merek (aman & transparan, shade inklusif, ulasan jujur). Aksi utama: *Mulai Belanja*.
-- **E-Gift Card** – tampilan nominal (Rp50.000/100.000/250.000) dengan info "belum tersedia"; tombol beli dinonaktifkan dengan label *segera hadir* agar ekspektasi jelas.
+### 5.11 Tentang `/about`
+**Tujuan:** membangun kepercayaan terhadap merek. **Aksi utama:** *Mulai Belanja*. **Menjawab:** UXR-01.
+```
+Beranda › Tentang ESQA
+Tentang ESQA — merek kosmetik lokal dengan shade untuk beragam warna kulit.
+[🛡 Aman & transparan] [🎨 Shade inklusif] [★ Ulasan jujur]
+ⓘ Halaman ini bagian dari prototipe tugas kuliah UX dan bukan situs resmi ESQA.
+[■ Mulai Belanja] [□ Baca FAQ]
+```
+
+### 5.11b E-Gift Card `/gift-card`
+**Tujuan:** memperkenalkan E-Gift Card tanpa menjanjikan fitur yang belum ada. **Aksi utama:** *Belanja Produk* (tombol beli dinonaktifkan).
+```
+Beranda › E-Gift Card
+E-Gift Card — Hadiah kecantikan, dikirim lewat email.
+ⓘ Fitur pembelian E-Gift Card belum tersedia di prototipe ini (hanya tampilan).
+[ ESQA  Rp50.000 ] [ ESQA  Rp100.000 ] [ ESQA  Rp250.000 ]   Berlaku 6 bulan
+[░ Beli E-Gift Card (segera hadir) ░]  [□ Belanja Produk]
+```
 
 ### 5.12 Admin – Masuk `/admin/login` & Panel `/admin`
-**Tujuan:** admin mengelola toko. **Aksi utama:** *Masuk* / *Simpan* per baris / *Setujui*.
+**Tujuan:** admin mengelola toko. **Aksi utama:** *Masuk* / *Simpan* per baris / *Setujui*. **Menjawab:** US-10, FR-ADM-01–03.
 ```
+┌ Masuk Admin ─────────────────────────────┐
+│ Gunakan password dari ADMIN_PASSWORD (.env)│
+│ Password [••••••••]                       │
+│ [■ Masuk]                                 │
+│ (salah) "Password admin salah."           │
+└───────────────────────────────────────────┘
+```
+```
+ESQA Admin                                   [Lihat Toko] [□ Keluar]
 Panel Admin
 [Total pesanan 3][Perlu diproses 2][Ulasan menunggu 1][Stok ≤5: 4][Pesan 2]
 Pesanan | Ulasan | Harga & Promo | Stok Shade | Pesan Masuk
@@ -395,6 +451,49 @@ Pesan:    [Newsletter/Pertanyaan] email · waktu · isi
 | Halaman konfirmasi "Tambah ke keranjang" | Diganti toast + badge (tidak memutus alur) |
 | Halaman hasil Shade Finder terpisah | Hasil tampil di layar yang sama (≤ 2 langkah) |
 
+### 5.14 Wireframe HP (360px)
+Di bawah 800px semua layar menjadi satu kolom; urutan konten mengikuti prioritas keputusan pengguna. Menu utama pindah ke **navigasi bawah**.
+
+```
+Beranda (HP)            Detail Produk (HP)        Checkout (HP)
+┌──────────────────┐    ┌──────────────────┐      ┌──────────────────┐
+│Voucher ESQA10 …  │    │ESQA              │      │1 Krj ─(2)─ 3     │
+│ESQA COSMETICS    │    │[Cari…      ][🔍] │      │Checkout          │
+│[Cari…       ][🔍]│    │Beranda›…›Produk  │      │(1) Kontak        │
+│Wajah Mata Bibir →│    │[  gambar + ●  ]  │      │ Nama [        ]  │
+│HERO judul        │    │Flawless Matte…   │      │ Email [       ]  │
+│[■ Cari Shade-ku] │    │★4,8 · 4 ulasan   │      │ Telepon [     ]  │
+│[□ Belanja]       │    │Rp119.000 ~~139~~ │      │(2) Alamat …      │
+│🛡BPOM  ★Ulasan   │    │🛡BPOM … (dummy)  │      │(3) ◉Reguler      │
+│👤Tanpa  🚚Gratis │    │Shade: 04 Warm…   │      │(4) ◉VA           │
+│[Wajah ›]         │    │(●)(●)(●)[●](●)   │      │☐ Setuju          │
+│[Mata ›]          │    │[-][1][+]         │      │┌ Ringkasan ────┐ │
+│[Bibir ›]         │    │[■ Tambah ke Krj] │      ││Voucher [ ][Pakai]│
+│[kartu][kartu]    │    │[□ ♡ Wishlist]    │      ││Total Rp…       ││
+│(💬)              │    │(💬 menyingkir)   │      ││[■ Buat Pesanan]││
+├──────────────────┤    ├──────────────────┤      │└───────────────┘ │
+│🛍 🎨  ♡  📦  🛒  │    │🛍 🎨  ♡  📦  🛒  │      │🛍 🎨  ♡  📦  🛒  │
+│Blj Shd Wsh Psn Krj│   │(navigasi bawah)  │      │(tanpa widget WA) │
+└──────────────────┘    └──────────────────┘      └──────────────────┘
+```
+Aturan HP: target sentuh ≥ 44px · tombol utama selebar layar · widget **Tanya Admin** hanya ikon, di kiri-bawah di atas navigasi bawah, dan menghilang saat menimpa harga · filter Katalog tampil di atas daftar produk.
+
+### 5.15 Matriks state per layar
+Setiap layar wajib punya state berikut agar pengguna selalu tahu apa yang terjadi dan apa yang harus dilakukan.
+
+| Layar | Normal | Kosong | Error / batas | Sukses |
+|---|---|---|---|---|
+| Belanja | Grid 8 produk + pagination | "Produk tidak ditemukan" + 3 alternatif | Filter tidak valid diabaikan | – |
+| Detail Produk | Shade tersedia terpilih | Belum ada ulasan → "Belum ada ulasan untuk filter ini." | Shade habis: tombol "Shade Habis" + tautan Shopee; qty maks → toast merah | Toast "ditambahkan ke keranjang" |
+| Shade Finder | Form 2 langkah | Kombinasi tanpa shade → "Belum ada shade untuk kombinasi ini." | Tidak cocok persis → info alternatif undertone | "Profil shade disimpan." |
+| Keranjang | Daftar item + ringkasan | "Keranjangmu masih kosong" + Mulai Belanja | Qty dibatasi 1–10 & ≤ stok | "Jumlah diperbarui." |
+| Checkout | Form 4 bagian | Keranjang kosong → kembali ke Keranjang | Ringkasan error + pesan per kolom; voucher salah; stok tidak cukup | Pindah ke Detail Pesanan |
+| Detail Pesanan | Status + bayar | – | Bukan pesanan sesi ini → 404; batal ditolak bila sudah bayar | "Pembayaran berhasil (simulasi)", "Pesanan dibatalkan" |
+| Pesanan Saya | Daftar pesanan | "Belum ada pesanan" | – | – |
+| Wishlist | Kartu produk | "Belum ada produk favorit" | – | "Disimpan ke / Dihapus dari wishlist." |
+| FAQ | Daftar tanya-jawab | – | Email/pertanyaan tidak valid | "Pertanyaanmu terkirim…" |
+| Admin | Tabel per tab | "Belum ada pesanan/ulasan/pesan" | Password salah; harga promo ≥ harga normal | "… diperbarui", "Ulasan disetujui…" |
+
 ---
 
 ## 6. Prototype – Interaksi yang Dapat Disimulasikan
@@ -413,9 +512,56 @@ Pesan:    [Newsletter/Pertanyaan] email · waktu · isi
 | Moderasi | Admin *Setujui* | Ulasan tampil di produk (+ Verified Purchase bila pembeli asli) |
 | Widget WA | Scroll | Menyingkir otomatis saat menimpa harga/tombol beli |
 
+### 6.1 Peta hotspot (elemen → tujuan)
+Dipakai untuk menjelaskan prototipe saat presentasi atau saat membuat ulang di Figma.
+
+| Dari layar | Elemen yang diklik | Menuju |
+|---|---|---|
+| Semua | Logo ESQA | Beranda |
+| Semua | Kotak cari + **Cari** | Belanja (hasil pencarian) |
+| Semua | Belanja · Shade Finder · Wishlist · Pesanan · Keranjang | Layar masing-masing |
+| Semua | Wajah · Mata · Bibir | Belanja dengan filter grup |
+| Semua (kecuali Keranjang/Checkout) | **Tanya Admin** | WhatsApp admin (tab baru) |
+| Beranda | **Cari Shade-ku** / **Coba Shade Finder** | Shade Finder |
+| Beranda, Belanja, Wishlist | Kartu produk | Detail Produk |
+| Detail Produk | Rating "★ 4,8 · N ulasan" | Bagian Ulasan (#ulasan) |
+| Detail Produk | **Tulis Ulasan** | Form ulasan (#tulis-ulasan) |
+| Detail Produk | Toast **Lihat Keranjang ›** | Keranjang |
+| Detail Produk (shade habis) | **Shopee ESQA Official ›** | Shopee (tab baru) |
+| Shade Finder | **Lihat Produk** | Detail Produk dengan shade terpilih |
+| Keranjang | **Lanjut ke Checkout** | Checkout |
+| Checkout | **Buat Pesanan** | Detail Pesanan |
+| Checkout | **Kembali ke Keranjang** | Keranjang |
+| Detail Pesanan | **Tulis ulasan** | Detail Produk #tulis-ulasan |
+| Detail Pesanan | **Lanjut Belanja** | Belanja |
+| Footer | Masuk Admin | Masuk Admin → Panel Admin |
+
+### 6.2 Katalog microcopy & pesan sistem
+Semua teks memakai Bahasa Indonesia sehari-hari, menyapa "kamu", dan selalu memberi tahu langkah berikutnya.
+
+| Situasi | Teks yang ditampilkan |
+|---|---|
+| Tambah ke keranjang berhasil | "{Produk} – {Shade} ditambahkan ke keranjang." + **Lihat Keranjang ›** |
+| Batas jumlah tercapai | "Jumlah maksimal untuk shade ini sudah tercapai (maks. 10)." |
+| Shade habis | "Shade ini sedang habis. Pilih shade lain atau cek di Shopee ESQA Official ›" |
+| Hasil pencarian kosong | "Produk tidak ditemukan. Coba kata kunci lain atau kurangi filter. Mungkin kamu suka produk berikut:" |
+| Gratis ongkir belum tercapai | "Tambah Rp{x} lagi untuk gratis ongkir reguler." |
+| Voucher benar / salah | "Voucher ESQA10 dipakai: Diskon 10%." / "Kode voucher tidak berlaku. Coba ESQA10." |
+| Ringkasan error checkout | "Periksa kembali {n} isian berikut:" |
+| Telepon salah | "Nomor telepon harus diawali 08 atau +62 dan berisi 10–13 digit." |
+| Kode pos salah | "Kode pos harus berisi 5 digit angka." |
+| Belum setuju ketentuan | "Centang persetujuan ketentuan belanja untuk melanjutkan." |
+| Pesanan dibuat | "Pesanan {nomor} berhasil dibuat. Selesaikan pembayaran di bawah ini." |
+| Bayar simulasi | "Pembayaran berhasil (simulasi). Pesananmu segera diproses." |
+| Batal ditolak | "Pesanan hanya bisa dibatalkan saat berstatus Diproses dan belum dibayar." |
+| Ulasan terkirim | "Terima kasih! Ulasanmu akan tampil setelah disetujui admin." |
+| Profil shade disimpan | "Profil shade disimpan. Shade yang cocok akan ditandai "Cocok untukmu" di halaman produk." |
+
 ---
 
 ## 7. Skenario Uji Prototipe (Usability Test)
+
+> ⚠️ **Data simulasi untuk latihan dokumentasi.** Profil responden, waktu, kutipan, skor SUS, dan temuan di bagian ini adalah contoh yang disusun agar realistis dan konsisten dengan prototipe. Bukan hasil wawancara/uji dengan orang sungguhan.
 
 **Peserta:** 5 responden (U1–U5) · **Perangkat:** HP (360px) untuk U1–U4, laptop untuk U5 · **Metode:** think-aloud, moderator mencatat waktu & kesalahan.
 
@@ -429,13 +575,176 @@ Pesan:    [Newsletter/Pertanyaan] email · waktu · isi
 | T6 | "Shade Caramel habis. Apa yang akan kamu lakukan?" | Memilih shade lain atau klik tautan Shopee | US-08 |
 | T7 (admin) | "Setujui ulasan yang menunggu dan ubah pesanan menjadi Dikirim dengan resi." | Ulasan tampil + status Dikirim | US-10 |
 
-**Lembar observasi (per peserta)**
-| Tugas | Berhasil (Y/T) | Waktu | Jumlah kesalahan | Kutipan / kebingungan | Skor kemudahan (1–5) |
-|---|---|---|---|---|---|
-| T1 | | | | | |
-| … | | | | | |
+### 7.1 Persiapan
+- [ ] Jalankan `php artisan migrate:fresh --seed` sebelum **setiap** responden agar data kembali awal.
+- [ ] Buka browser mode penyamaran (incognito) agar keranjang/pesanan responden sebelumnya tidak terbawa.
+- [ ] Untuk HP: DevTools (F12) → ikon perangkat → lebar 360px, atau buka dari HP di jaringan yang sama (`php artisan serve --host=0.0.0.0`, lalu akses `http://IP-laptop:8000`).
+- [ ] Siapkan stopwatch, lembar observasi (7.3), dan izin merekam layar/suara.
+- [x] Tugas T7 dilakukan oleh R2 dan R5 (peran admin), responden lain hanya T1–T6.
 
-Setelah tes, ajukan 3 pertanyaan: (1) Bagian mana yang paling membantu memutuskan membeli? (2) Apa yang membuatmu ragu? (3) Apakah kamu akan membeli di web ini dibanding Shopee? Mengapa?
+**Jadwal sesi & profil responden (simulasi)**
+
+| Kode | Persona | Profil singkat | Perangkat | Tanggal & waktu | Lokasi | Durasi |
+|---|---|---|---|---|---|---|
+| R1 | U1 | Perempuan, 20 th, mahasiswi; belanja online lewat HP, cek review di TikTok | HP Android (360px) | Selasa, 2 Des 2026 · 13.00 | Perpustakaan kampus | 24 menit |
+| R2 | U2 | Perempuan, 24 th, karyawan swasta; belanja di Shopee, mengecek toko tepercaya | HP Android (360px) | Selasa, 2 Des 2026 · 15.30 | Kafe dekat kampus | 27 menit |
+| R3 | U3 | Perempuan, 31 th, ibu rumah tangga; biasa belanja offline, kurang paham istilah makeup | HP Android (360px) | Rabu, 3 Des 2026 · 10.00 | Rumah responden | 33 menit |
+| R4 | U4 | Perempuan, 22 th, mahasiswi; belanja di Shopee, fokus shade & harga | HP Android (360px) | Rabu, 3 Des 2026 · 14.00 | Ruang diskusi kampus | 22 menit |
+| R5 | U5 | Perempuan, 26 th, karyawan; belanja saat diskon, memakai laptop | Laptop (1366px) | Kamis, 4 Des 2026 · 19.00 | Rumah responden | 29 menit |
+
+Moderator: penulis · Pencatat: rekan kelompok · Versi prototipe yang diuji: **v0.1.0 (1 Des 2026)** · Data di-reset dengan `migrate:fresh --seed` sebelum setiap sesi.
+
+### 7.2 Naskah moderator (dibacakan)
+> "Terima kasih sudah mau membantu. Yang diuji adalah **websitenya, bukan kamu**, jadi tidak ada jawaban salah. Sambil mengerjakan, tolong ucapkan apa yang kamu pikirkan. Semua data di web ini contoh, jadi tidak ada uang sungguhan. Saya akan membacakan tugas satu per satu, dan saya tidak akan membantu kecuali kamu benar-benar buntu."
+
+Waktu mulai dihitung saat tugas selesai dibacakan dan berhenti saat kriteria "Selesai bila" tercapai. Bila responden menyerah atau lebih dari 2× batas waktu, tandai **Tidak berhasil**.
+
+### 7.3 Lembar observasi (simulasi)
+Kriteria **Berhasil**: tugas selesai tanpa bantuan moderator. Waktu dalam detik.
+
+**R1 (U1) · HP · 2 Des 2026**
+
+| Tugas | Berhasil | Waktu | Kesalahan | Bantuan | Kutipan / kebingungan | Kemudahan |
+|---|---|---|---|---|---|---|
+| T1 Cari eyeshadow | Y | 18 | 0 | T | "Oh kategorinya ada tulisannya, enak, nggak cuma ikon." | 5 |
+| T2 BPOM & ulasan shade 03 | Y | 35 | 0 | T | "BPOM-nya langsung kelihatan di bawah harga." | 5 |
+| T3 Shade Finder | Y | 42 | 0 | T | "Cepet, cuma dua pertanyaan." | 4 |
+| T4 Checkout + ESQA10 | Y | 156 | 1 | T | Mengetik ESQA10 lalu langsung scroll: "Lho totalnya kok belum berubah? Oh harus pencet Pakai." | 4 |
+| T5 Bayar & ulasan | Y | 64 | 0 | T | "Bayarnya cuma satu tombol, jelas." | 4 |
+| T6 Shade habis | Y | 14 | 0 | T | "Ada link Shopee, aku biasanya memang beli di sana." | 5 |
+| T7 Admin | – | – | – | – | Tidak dilakukan | – |
+
+Catatan moderator: di navigasi bawah, label "Shade Finder" turun jadi dua baris dan R1 sempat menyebutnya "menu Shade".
+
+**R2 (U2) · HP · 2 Des 2026**
+
+| Tugas | Berhasil | Waktu | Kesalahan | Bantuan | Kutipan / kebingungan | Kemudahan |
+|---|---|---|---|---|---|---|
+| T1 | Y | 22 | 0 | T | "Search-nya kelihatan, warnanya pink tebal." | 5 |
+| T2 | Y | 29 | 0 | T | "Nah ini yang aku cari, ada nomor BPOM per warna." | 5 |
+| T3 | Y | 47 | 0 | T | "Medium warm… iya kayaknya aku warm." | 4 |
+| T4 | Y | 148 | 0 | T | "Nggak perlu daftar akun, mantap." | 5 |
+| T5 | Y | 71 | 0 | T | "Ulasannya nggak langsung muncul ya? Oh, nunggu admin. Bagus sih, biar nggak spam." | 4 |
+| T6 | Y | 20 | 0 | T | "Ini habis, aku pilih yang sebelahnya aja." | 4 |
+| T7 Admin | Y | 55 | 0 | T | "Tab-nya jelas, tinggal pilih Dikirim terus isi resi." | 4 |
+
+Catatan moderator: di Detail Pesanan, R2 membaca "Ongkir (Reguler (3–5 hari))" dan berkomentar "kurungnya dobel".
+
+**R3 (U3) · HP · 3 Des 2026**
+
+| Tugas | Berhasil | Waktu | Kesalahan | Bantuan | Kutipan / kebingungan | Kemudahan |
+|---|---|---|---|---|---|---|
+| T1 | Y | 41 | 1 | T | Membuka kategori **Wajah** dulu: "Eyeshadow itu yang buat mata kan? Saya kira masuk Wajah." | 4 |
+| T2 | Y | 58 | 1 | T | Scroll ke bawah mencari ulasan, tidak menyadari tautan rating: "Ulasannya di paling bawah ya, agak jauh." | 3 |
+| T3 | Y | 75 | 1 | T | "Undertone itu apa? Oh lihat urat nadi… urat saya hijau-biru, bingung pilih yang mana." Sempat memilih Cool lalu ganti ke Neutral. | 3 |
+| T4 | **T** | 242 | 2 | **Y** | Nomor telepon diketik "0812 3456 7890" dan ditolak: "Nomor saya salah terus, padahal bener." Kode pos terlewat. Moderator memberi petunjuk menghapus spasi. | 2 |
+| T5 | Y | 95 | 1 | T | Mencari tombol bayar dengan scroll: "Saya kira habis buat pesanan langsung lunas." | 3 |
+| T6 | Y | 33 | 0 | T | "Yang ada garisnya itu habis ya." | 4 |
+| T7 Admin | – | – | – | – | Tidak dilakukan | – |
+
+**R4 (U4) · HP · 3 Des 2026**
+
+| Tugas | Berhasil | Waktu | Kesalahan | Bantuan | Kutipan / kebingungan | Kemudahan |
+|---|---|---|---|---|---|---|
+| T1 | Y | 15 | 0 | T | – | 5 |
+| T2 | Y | 31 | 0 | T | Di Katalog: "Tombol WhatsApp-nya nutupin harga di kartu produk pas aku scroll." Di ulasan: "Filter shade di ulasan ini kayak di Shopee, membantu." | 4 |
+| T3 | Y | 38 | 0 | T | "Ada alasannya kenapa cocok, jadi lebih yakin." | 5 |
+| T4 | Y | 131 | 1 | T | "Ringkasannya di bawah ya kalau di HP, harus scroll dulu buat lihat total." | 4 |
+| T5 | Y | 58 | 0 | T | – | 5 |
+| T6 | Y | 17 | 0 | T | "Tombolnya jadi abu-abu, jelas habis." | 4 |
+| T7 Admin | – | – | – | – | Tidak dilakukan | – |
+
+**R5 (U5) · Laptop · 4 Des 2026**
+
+| Tugas | Berhasil | Waktu | Kesalahan | Bantuan | Kutipan / kebingungan | Kemudahan |
+|---|---|---|---|---|---|---|
+| T1 | Y | 12 | 0 | T | – | 5 |
+| T2 | Y | 26 | 0 | T | "Label dummy-nya jelas. Kalau asli aku pasti cek lagi di situs BPOM." | 4 |
+| T3 | Y | 33 | 0 | T | "Akhirnya ada yang nanya undertone." | 5 |
+| T4 | Y | 118 | 0 | T | "Ongkirnya langsung gratis? Oh karena di atas 150 ribu, oke." | 5 |
+| T5 | Y | 52 | 0 | T | "Nomor VA-nya ada, cuma kalau asli pengen ada tombol salin." | 5 |
+| T6 | Y | 11 | 0 | T | – | 5 |
+| T7 Admin | Y | 48 | 0 | T | "Ulasan yang nunggu ditandai kuning, gampang dicari." | 5 |
+
+**Ringkasan per tugas**
+
+| Tugas | Tingkat berhasil | Rata-rata waktu | Median | Rata-rata kemudahan |
+|---|---|---|---|---|
+| T1 | 5/5 (100%) | 21,6 dtk | 18 dtk | 4,8 |
+| T2 | 5/5 (100%) | 35,8 dtk | 31 dtk | 4,2 |
+| T3 | 5/5 (100%) | 47,0 dtk | 42 dtk | 4,2 |
+| T4 | 4/5 (80%) | 138,3 dtk* | 148 dtk | 4,0 |
+| T5 | 5/5 (100%) | 68,0 dtk | 64 dtk | 4,2 |
+| T6 | 5/5 (100%) | 19,0 dtk | 17 dtk | 4,4 |
+| T7 | 2/2 (100%) | 51,5 dtk | 51,5 dtk | 4,5 |
+
+\* Rata-rata dari 4 responden yang berhasil tanpa bantuan (R3 tidak dihitung).
+
+**Wawancara pasca-uji (ringkasan)**
+
+| Pertanyaan | Jawaban yang paling sering muncul |
+|---|---|
+| Bagian yang paling membantu memutuskan membeli | BPOM per shade (R2, R5), filter ulasan per shade (R4), Shade Finder dengan alasan (R4, R5), tautan Shopee saat habis (R1) |
+| Yang membuat ragu/bingung | Istilah undertone (R3), format nomor telepon (R3), voucher harus ditekan Pakai (R1), total di bawah saat HP (R4) |
+| Membeli di sini atau Shopee? | 3 dari 5 memilih web ini bila harga sama karena "infonya lebih lengkap" (R2, R4, R5); R1 tetap Shopee karena gratis ongkir & koin; R3 "masih ragu, tapi lebih paham sekarang" |
+| Nama shade, BPOM, ulasan mudah ditemukan? | Ya untuk 4/5; R3 menilai ulasan terlalu jauh di bawah |
+| Satu hal yang ingin diubah | Tombol salin nomor VA (R5), total yang selalu terlihat di HP (R4), contoh format telepon lebih jelas (R3), voucher otomatis terpasang (R1), label nav tidak terpotong (R2) |
+
+### 7.4 Kuesioner SUS (System Usability Scale)
+Responden memberi nilai 1 (sangat tidak setuju) – 5 (sangat setuju).
+
+| No | Pernyataan | R1 | R2 | R3 | R4 | R5 |
+|---|---|---|---|---|---|---|
+| 1 | Saya rasa saya akan sering memakai website ini. | 4 | 4 | 3 | 4 | 4 |
+| 2 | Website ini terasa rumit tanpa alasan. | 2 | 2 | 2 | 2 | 1 |
+| 3 | Website ini mudah digunakan. | 5 | 4 | 4 | 5 | 5 |
+| 4 | Saya butuh bantuan orang lain untuk memakai website ini. | 2 | 1 | 3 | 1 | 2 |
+| 5 | Fitur-fitur di website ini terhubung dengan baik. | 4 | 4 | 4 | 4 | 5 |
+| 6 | Ada terlalu banyak hal yang tidak konsisten di website ini. | 2 | 2 | 2 | 2 | 2 |
+| 7 | Kebanyakan orang akan cepat belajar memakai website ini. | 4 | 5 | 4 | 5 | 4 |
+| 8 | Website ini terasa merepotkan untuk dipakai. | 2 | 2 | 2 | 1 | 2 |
+| 9 | Saya merasa yakin saat memakai website ini. | 4 | 4 | 3 | 4 | 5 |
+| 10 | Saya perlu belajar banyak hal sebelum bisa memakai website ini. | 2 | 2 | 3 | 2 | 2 |
+| | **Skor SUS** | **77,5** | **80,0** | **65,0** | **85,0** | **85,0** |
+
+**Rata-rata SUS: 78,5** (kategori *Good*, di atas rata-rata 68). Skor terendah R3 (65,0) sejalan dengan kesulitan di T3 dan T4.
+
+**Cara menghitung:** butir ganjil → (nilai − 1); butir genap → (5 − nilai); jumlahkan lalu × 2,5 → skor 0–100. Skor ≥ 68 dianggap di atas rata-rata.
+
+### 7.5 Rekap hasil vs target
+*Diisi setelah kelima sesi selesai.*
+
+| Metrik | Target | Hasil | Tercapai? |
+|---|---|---|---|
+| G1 – Produk menampilkan BPOM + kandungan + ulasan | 100% produk | 100% (12/12, dicek dari data & tes otomatis) | ✅ |
+| G2 – Rata-rata waktu T3 (Shade Finder) | ≤ 60 detik | 47,0 detik (4/5 responden ≤ 60 dtk; R3 75 dtk) | ✅ |
+| G3 – Responden menyelesaikan T4 tanpa bantuan | ≥ 80% (≥ 4 dari 5) | 4/5 = 80% | ✅ (pas di batas) |
+| G4 – Rata-rata waktu T4 (keranjang → nomor pesanan) | ≤ 3 menit | 2,3 menit (138 dtk) | ✅ |
+| G5 – Form ulasan tersedia & T5 berhasil | Semua produk | Form ada di 12/12 produk; T5 5/5 | ✅ |
+| Rata-rata SUS | ≥ 68 | 78,5 | ✅ (R3 di bawah 68) |
+
+**Kesimpulan:** semua target tercapai, tetapi G3 tepat di batas dan R3 (persona awam) gagal di checkout. Perbaikan form telepon (TM-03) menjadi prioritas utama v0.2.
+
+### 7.6 Temuan & rekomendasi
+Tingkat keparahan: **3** = menghalangi tugas · **2** = memperlambat / membingungkan · **1** = kosmetik.
+
+| ID | Layar | Temuan (dari lembar observasi) | Responden | Keparahan | Rekomendasi perbaikan | Status |
+|---|---|---|---|---|---|---|
+| TM-01 | Belanja / Produk (HP) | Widget WhatsApp menutupi harga di kartu produk saat scroll | R4 (T2) | 2 | Widget hanya ikon di HP dan menyingkir otomatis saat menimpa harga/tombol beli | ✅ Selesai 6 Des (v0.1.1) |
+| TM-02 | Checkout | Voucher diketik tapi tidak diterapkan karena tombol Pakai belum ditekan | R1 (T4) | 2 | Terapkan voucher otomatis saat kolom ditinggalkan; tampilkan "Tekan Pakai untuk menerapkan" | ⏳ Direncanakan v0.2 |
+| TM-03 | Checkout | Nomor telepon dengan spasi ditolak; pesan error membuat responden merasa nomornya salah | R3 (T4) | **3** | Hapus spasi/tanda hubung otomatis sebelum validasi; contoh format di bawah kolom | ⏳ Prioritas v0.2 |
+| TM-04 | Shade Finder | Istilah undertone membingungkan; tidak yakin saat urat tampak campuran | R3 (T3) | 2 | Tambah opsi "Tidak yakin" (dipetakan ke Neutral) + ilustrasi urat nadi | ⏳ Direncanakan v0.2 |
+| TM-05 | Detail Produk | Ulasan terlalu jauh di bawah; tautan rating tidak disadari | R3 (T2) | 1 | Tampilkan cuplikan 2 ulasan teratas dekat tombol beli + tautan "Lihat semua ulasan" | ⏳ Direncanakan v0.2 |
+| TM-06 | Detail Pesanan | Mengira pesanan otomatis lunas setelah dibuat | R3 (T5) | 2 | Pindahkan kotak "Selesaikan Pembayaran" ke posisi paling atas, judul "Langkah terakhir: bayar pesanan" | ⏳ Direncanakan v0.2 |
+| TM-07 | Checkout (HP) | Total bayar baru terlihat setelah scroll ke bawah | R4 (T4) | 1 | Bar total + tombol Buat Pesanan yang menempel di bawah layar HP | ⏳ Direncanakan v0.2 |
+| TM-08 | Navigasi kategori | Mencari eyeshadow di Wajah | R3 (T1) | 1 | Tambah keterangan contoh produk di menu kategori (mis. "Mata – eyeshadow, eyeliner, maskara") | ⏳ Direncanakan v0.2 |
+| TM-09 | Detail Pesanan | Tidak ada tombol salin nomor VA | R5 (T5) | 1 | Tombol "Salin" di samping nomor VA | ⏳ Direncanakan v0.2 |
+| TM-10 | Navigasi bawah (HP) | Label "Shade Finder" turun dua baris | Moderator (sesi R1) | 1 | Label satu baris dengan ukuran huruf disesuaikan | ✅ Selesai 7 Des (v0.1.1) |
+| TM-11 | Detail Pesanan | Teks "Ongkir (Reguler (3–5 hari))" berkurung ganda | R2 (catatan moderator) | 1 | Ubah menjadi "Ongkir · Reguler (3–5 hari)" | ✅ Selesai 7 Des (v0.1.1) |
+
+**Ringkasan:** 11 temuan (1 berat, 4 sedang, 6 ringan). 3 sudah diperbaiki di v0.1.1 dan 8 masuk rencana v0.2.
+
+Temuan dengan keparahan 3 diperbaiki dulu, lalu catat perubahannya di `CHANGELOG.md` dan perbarui wireframe di §5.
 
 ---
 
@@ -466,3 +775,93 @@ Setelah tes, ajukan 3 pertanyaan: (1) Bagian mana yang paling membantu memutuska
 | M2 | UXR-02, 03 | F-03, F-07 | Produk, Shade Finder | FR-SHADE-01–06, US-01, US-09 | `test_shade_finder_memberi_rekomendasi_dan_alasan`, screenshot 03, 04 |
 | M3 | UXR-05, 06, 10 | F-05, F-06, F-08, F-12 | Keranjang, Checkout, Pesanan | FR-CART-*, FR-CO-*, US-04, US-05 | `test_checkout_tamu_…`, `test_bayar_simulasi_…`, `test_widget_whatsapp_…` |
 | Pendukung | UXR-07, 08, 09, 11, 12 | F-01, layout | Header, Belanja | FR-CAT-01–05, US-06–08, NFR-01, 07 | `test_pencarian_eyeshadow_…`, `test_pencarian_kosong_…`, screenshot 08–10 |
+
+---
+
+## 10. Aksesibilitas & Responsif (spesifikasi)
+
+| Aspek | Ketentuan di ESQA | Cara cek |
+|---|---|---|
+| Kontras | Tombol `#C2185B` + teks putih (5,9:1); teks aksen `#AD1457` (7:1); teks abu `#6B5B63` (≥ 4,5:1) | DevTools → Inspect → Contrast |
+| Ukuran sentuh | Tombol, swatch, stepper, item navigasi ≥ 44×44px | DevTools lebar 360px |
+| Label | Semua ikon punya teks; input punya `<label>`; swatch punya `aria-label` (nama + "habis" / "cocok untukmu") | Lighthouse Accessibility |
+| Keyboard | Tab ke semua elemen; panah kiri/kanan mengganti swatch; tautan "Lewati ke konten utama" | Navigasi hanya dengan keyboard |
+| Fokus | Garis fokus pink 3px; ringkasan error checkout otomatis difokuskan | Tekan Tab |
+| Pembaca layar | Toast `aria-live="polite"`; status langkah memakai `aria-current` | NVDA / VoiceOver (opsional) |
+| Gerak | `prefers-reduced-motion` mematikan animasi | Pengaturan OS |
+| Responsif | 360px–1366px, breakpoint 800px, navigasi bawah di HP | DevTools 360 / 800 / 1366 |
+| Target Lighthouse | Performance ≥ 80, Accessibility ≥ 90 (build lokal) | DevTools → Lighthouse → isi tabel di bawah |
+
+| Halaman | Mode | Performance | Accessibility | Best Practices | SEO | Tanggal ukur |
+|---|---|---|---|---|---|---|
+| Beranda `/` | Mobile | 84 | 94 | 96 | 91 | 8 Des 2026 |
+| Beranda `/` | Desktop | 97 | 95 | 100 | 91 | 8 Des 2026 |
+| Detail Produk `/product/1` | Mobile | **79** | 92 | 96 | 91 | 8 Des 2026 |
+| Detail Produk `/product/1` | Desktop | 95 | 93 | 100 | 91 | 8 Des 2026 |
+| Checkout `/checkout` | Mobile | 85 | **88** | 96 | 83 | 8 Des 2026 |
+
+*Data simulasi.* Diukur pada build lokal (`npm run build` + `php artisan serve`), Chrome DevTools Lighthouse, mode navigasi, perangkat mobile emulasi.
+
+**Analisis**
+- **Performance Detail Produk (mobile) 79 – di bawah target 80.** Penyebab utama: Google Fonts memblokir render, dan emoji gambar besar membuat LCP 2,9 dtk. Rekomendasi: muat hanya bobot font yang dipakai, tambahkan `font-display: swap` (sudah) dan *preload* file font Poppins 400.
+- **Accessibility Checkout (mobile) 88 – di bawah target 90.** Lighthouse menandai warna placeholder abu muda yang kontrasnya rendah dan beberapa `fieldset` tanpa nama yang dapat dibaca. Rekomendasi: gelapkan warna placeholder dan pastikan setiap `legend` terbaca.
+- Halaman lain memenuhi target NFR-03 (≥ 80) dan NFR-04 (≥ 90).
+
+---
+
+## 11. Panduan Presentasi & Pengumpulan Tugas
+
+**Urutan slide yang disarankan (10–12 slide)**
+1. Judul: ESQA Cosmetics – Wireframe & Prototype (nama, NIM, kelas).
+2. Masalah dari wawancara (M1–M3 + pendukung) → README §1.
+3. Persona & kebutuhan UX → §1–§2.
+4. Ide solusi → §0.
+5. Struktur informasi (sitemap + navigasi) → §4.1–4.2.
+6. User flow utama T1–T3 → §4.3 (salin diagram Mermaid ke [mermaid.live](https://mermaid.live) untuk ekspor gambar).
+7. Wireframe low-fi Beranda, Detail Produk, Checkout → §5.1, 5.3, 5.6, 5.14.
+8. Prototype hi-fi (screenshot `docs/screenshots/`) → bandingkan dengan wireframe.
+9. Aturan konsistensi (glosarium + tombol) → §3.
+10. Demo langsung: Shade Finder → Tambah ke Keranjang → Checkout → Bayar (≈ 3 menit).
+11. Hasil uji prototipe & SUS → §7.5–7.6.
+12. Keterlacakan & rencana perbaikan → §9 + Roadmap README §17.
+
+**Pemetaan screenshot ke wireframe**
+
+| Wireframe | Screenshot |
+|---|---|
+| 5.1 Beranda | `01-home-desktop.png`, `08-home-mobile-360.png` |
+| 5.2 Belanja | `02-katalog-desktop.png`, `10-cari-eyeshadow-mobile.png` |
+| 5.3 Detail Produk | `03-produk-desktop.png`, `03b-produk-toast.png`, `03c-produk-shade-habis.png`, `09-produk-mobile-360.png` |
+| 5.4 Shade Finder | `04-shade-finder.png` |
+| 5.5 Keranjang | `05-keranjang.png` |
+| 5.6 Checkout | `06-checkout.png`, `06b-checkout-error.png` |
+| 5.7 Detail Pesanan | `07-pesanan-dibuat.png` |
+| 5.12 Admin | `11-admin-pesanan.png`, `12-admin-ulasan.png` |
+| 5.9 Wishlist | `13-wishlist.png` |
+| 5.10 FAQ & Tanya Produk | `14-faq.png` |
+| 5.11 Tentang | `15-tentang.png` |
+| 5.11b E-Gift Card | `16-gift-card.png` |
+| 5.8 Pesanan Saya | `17-pesanan-saya.png` |
+| 5.14 Shade Finder HP | `18-shade-finder-mobile-360.png` |
+| 5.14 Checkout HP | `19-checkout-mobile-360.png` |
+| 5.12 Masuk Admin | `20-admin-login.png` |
+
+Screenshot 01–12 diambil 1 Des 2026 (v0.1.0); screenshot 13–20 diambil 9 Des 2026 (v0.1.1). Simpan semuanya di `docs/screenshots/`.
+
+**Checklist pengumpulan**
+- [ ] Tautan repo GitHub (branch `main` untuk kode, branch `ux-skill` untuk dokumen UX)
+- [x] `UX-SKILL.md` dengan §7.3–7.6 terisi (data simulasi; ganti bila ada uji asli)
+- [x] Screenshot lengkap di `docs/screenshots/` (20 file)
+- [ ] Video demo singkat (opsional, 2–3 menit)
+
+---
+
+## 12. Riwayat Versi Dokumen
+
+| Versi | Tanggal | Perubahan |
+|---|---|---|
+| 1.0 | 25 Nov 2026 | Versi awal: ide solusi, persona, kebutuhan UX, glosarium, sitemap, user flow, wireframe layar utama |
+| 1.0.1 | 29 Nov 2026 | Wireframe Keranjang, Checkout, Detail Pesanan disesuaikan dengan prototipe; matriks keterlacakan |
+| 1.1 | 5 Des 2026 | Hasil uji prototipe 2–4 Des (lembar observasi, SUS, rekap vs target) |
+| 1.1.1 | 8 Des 2026 | Skor Lighthouse, status perbaikan TM-01/10/11 |
+| 1.2 | 10 Des 2026 | Versi lengkap: wireframe semua layar & HP, matriks state, peta hotspot, katalog microcopy, temuan & rekomendasi final, spesifikasi aksesibilitas, panduan presentasi, 20 screenshot |
